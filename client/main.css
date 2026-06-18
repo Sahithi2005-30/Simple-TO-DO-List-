@@ -1,0 +1,343 @@
+:root {
+  --bg: #faf4ea;
+  --bg-card: #fffcf6;
+  --header-bg: #2b2118;
+  --header-text: #f5ede0;
+  --text-primary: #2e2620;
+  --text-secondary: #8a7a68;
+  --accent: #c1572f;
+  --accent-hover: #a6481f;
+  --border: #e8ddc8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text-primary);
+}
+
+/* Top bar */
+.topbar {
+  background: var(--header-bg);
+  color: var(--header-text);
+}
+
+.topbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.brand-mark {
+  font-size: 24px;
+}
+
+.user-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.user-bar .logout {
+  border: 1px solid rgba(245, 237, 224, 0.4);
+  background: transparent;
+  color: var(--header-text);
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.user-bar .logout:hover {
+  background: rgba(245, 237, 224, 0.12);
+}
+
+/* Main page area */
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 32px 64px;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(43, 33, 24, 0.08);
+  padding: 32px 36px 40px;
+}
+
+/* Task form */
+.task-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.task-form .new-task-input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  background: #ffffff;
+  color: var(--text-primary);
+}
+
+.task-form select {
+  padding: 12px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--text-primary);
+}
+
+.task-form button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.task-form button:hover {
+  background: var(--accent-hover);
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-item select {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 6px;
+  background: #ffffff;
+}
+
+.task-count {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tasks-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--border);
+  cursor: grab;
+  transition: background-color 0.15s ease;
+}
+
+.task:last-child {
+  border-bottom: none;
+}
+
+.task.dragging {
+  opacity: 0.4;
+}
+
+.task.drag-over {
+  background: #f3e7da;
+  border-top: 2px solid var(--accent);
+}
+
+.drag-handle {
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+.task .text {
+  flex: 1;
+  font-size: 15px;
+}
+
+.task.checked .text {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.creator {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.category-badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.category-Work {
+  background: #3b6fa0;
+}
+
+.category-Personal {
+  background: #4f8f5b;
+}
+
+.category-Urgent {
+  background: #b23a3a;
+}
+
+.task .delete {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.task .delete:hover {
+  color: #b23a3a;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-top: 32px;
+  font-size: 15px;
+}
+
+/* Auth page */
+.auth-page {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand-centered {
+  margin-bottom: 28px;
+  color: var(--text-primary);
+}
+
+.login-form {
+  width: 100%;
+  background: var(--bg-card);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(43, 33, 24, 0.08);
+  padding: 32px;
+  text-align: center;
+}
+
+.login-form h2 {
+  margin: 0 0 18px;
+  font-size: 20px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-form input {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.auth-form button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.auth-form button:hover {
+  background: var(--accent-hover);
+}
+
+.auth-error {
+  color: #b23a3a;
+  font-size: 13px;
+  margin: 0;
+}
+
+.auth-toggle {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.auth-toggle a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .topbar-inner {
+    padding: 14px 18px;
+  }
+
+  .page {
+    padding: 24px 16px 48px;
+  }
+
+  .card {
+    padding: 22px 20px 28px;
+  }
+
+  .task-form {
+    flex-wrap: wrap;
+  }
+}

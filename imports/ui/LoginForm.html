@@ -1,0 +1,38 @@
+<template name="LoginForm">
+  <div class="login-form">
+    <h2>{{#if isRegisterMode}}Create an account{{else}}Sign in{{/if}}</h2>
+
+    <form class="auth-form">
+      <input
+        type="email"
+        name="email"
+        placeholder="Email address"
+        autocomplete="email"
+        required
+      />
+      <input
+        type="password"
+        name="password"
+        placeholder="Password (min 8 characters)"
+        autocomplete="{{#if isRegisterMode}}new-password{{else}}current-password{{/if}}"
+        required
+      />
+
+      {{#if errorMessage}}
+        <p class="auth-error">{{errorMessage}}</p>
+      {{/if}}
+
+      <button type="submit">
+        {{#if isRegisterMode}}Create account{{else}}Sign in{{/if}}
+      </button>
+    </form>
+
+    <p class="auth-toggle">
+      {{#if isRegisterMode}}
+        Already have an account? <a href="#" class="toggle-mode">Sign in</a>
+      {{else}}
+        New here? <a href="#" class="toggle-mode">Create an account</a>
+      {{/if}}
+    </p>
+  </div>
+</template>

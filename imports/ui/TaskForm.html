@@ -1,0 +1,19 @@
+<template name="TaskForm">
+  <form class="task-form">
+    <input
+      type="text"
+      name="text"
+      class="new-task-input"
+      placeholder="Add a new task..."
+      autocomplete="off"
+    />
+
+    <select name="category" class="new-task-category">
+      <option value="Work">Work</option>
+      <option value="Personal">Personal</option>
+      <option value="Urgent">Urgent</option>
+    </select>
+
+    <button type="submit">Add Task</button>
+  </form>
+</template>

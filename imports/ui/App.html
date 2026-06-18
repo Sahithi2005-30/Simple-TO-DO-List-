@@ -1,0 +1,59 @@
+<template name="App">
+  {{#if currentUser}}
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-mark">📝</span>
+          <span class="brand-name">Simple Todos List</span>
+        </div>
+        <div class="user-bar">
+          <span>Hi, {{userEmail}}</span>
+          <button type="button" class="logout">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="card">
+        {{> TaskForm}}
+
+        <div class="filters">
+          <label class="filter-item">
+            <input type="checkbox" id="hide-completed" checked="{{hideCompleted}}" />
+            Hide completed
+          </label>
+
+          <label class="filter-item">
+            Category:
+            <select id="category-filter">
+              <option value="all">All</option>
+              <option value="Work">Work</option>
+              <option value="Personal">Personal</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </label>
+
+          <span class="task-count">{{incompleteCount}} of {{totalCount}} remaining</span>
+        </div>
+
+        {{#if hasTasks}}
+          <ul class="tasks-list">
+            {{#each tasks}}
+              {{> Task}}
+            {{/each}}
+          </ul>
+        {{else}}
+          <p class="empty-state">No tasks yet — add one above!</p>
+        {{/if}}
+      </div>
+    </main>
+  {{else}}
+    <main class="auth-page">
+      <div class="brand brand-centered">
+        <span class="brand-mark">📝</span>
+        <span class="brand-name">Simple Todos</span>
+      </div>
+      {{> LoginForm}}
+    </main>
+  {{/if}}
+</template>

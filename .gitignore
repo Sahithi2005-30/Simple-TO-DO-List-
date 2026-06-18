@@ -1,0 +1,4 @@
+.meteor/local
+.meteor/local/db.lock
+node_modules/
+.DS_Store
