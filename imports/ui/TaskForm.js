@@ -4,8 +4,6 @@ import { Template } from 'meteor/templating';
 import './TaskForm.html';
 
 Template.TaskForm.onCreated(function () {
-  // Guard flag — prevents double-submit if the user clicks Add Task
-  // rapidly or if the event somehow fires twice.
   this.submitting = false;
 });
 
@@ -22,7 +20,6 @@ Template.TaskForm.events({
 
     if (!text) return;
 
-    // Lock immediately, clear the input, then call the server.
     instance.submitting = true;
     target.text.value   = '';
     target.text.focus();

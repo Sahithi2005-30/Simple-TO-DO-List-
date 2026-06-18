@@ -1,31 +1,34 @@
-# Simple Todos — Auth Notes
+# Authentication Notes
 
-## What the login page does
+## Login and Registration
 
-A single page handles both sign-in and sign-up with a toggle link.
+The application includes a simple authentication system that allows users to create an account and sign in using their Email-ID and password.
 
-- **Email + password** — no username, no Google, no social logins
-- **Password rule** — minimum 8 characters (enforced on sign-up)
-- **Email format** — validated before the request is sent
-- **Clear error messages**
-  - Wrong email → "No account found with that email. Please create an account first."
-  - Wrong password → "Incorrect password. Please try again."
-  - Duplicate email on sign-up → "An account with this email already exists. Please sign in instead."
-  - After logout → same credentials work fine for signing back in
+Features include:
 
-## Per-user task isolation
+* Email and password-based authentication
+* Email format validation during registration
+* Minimum password length validation
+* Helpful error messages for common scenarios:
 
-Every task is stored with the `userId` of whoever created it.
+  * Account not found
+  * Incorrect password
+  * Email already registered
+* Users can log out and log back in using the same credentials
 
-- The server publish only sends `{ userId: this.userId }` — so User B can never receive User A's tasks over the wire, even if they try to subscribe manually.
-- Every method (`remove`, `setIsChecked`, `setCategory`, `reorder`) verifies ownership before writing, so one user cannot modify another user's data.
-- The client-side filter also scopes queries to `Meteor.userId()` for an extra layer.
-- Legacy seed tasks (which had no `userId`) are cleaned up automatically on server startup so they no longer appear for anyone.
+## User-Specific Tasks
 
-## Packages needed
+Each task is linked to the user who created it.
+
+* Users can only view their own tasks.
+* Tasks are stored with the creator's user ID.
+* Server-side publications ensure that users only receive their own task data.
+* Task operations such as update, delete, and reorder are restricted to authenticated users.
+
+## Packages Used
 
 ```bash
 meteor add accounts-base accounts-password
 ```
 
-Both are standard Meteor packages — no extra setup required.
+These packages provide the authentication functionality used in the application.

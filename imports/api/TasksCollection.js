@@ -23,11 +23,7 @@ Meteor.methods({
     check(category, String);
     requireLogin(this);
 
-    // Skip the client-side simulation entirely.
-    // The simulation cannot reliably await async Mongo calls, so the task
-    // was appearing twice — once from the optimistic simulation and once
-    // from the real server write. Disabling simulation means the task
-    // appears after the server round-trip (no noticeable delay in practice).
+    
     if (this.isSimulation) return;
 
     const trimmed = text.trim();

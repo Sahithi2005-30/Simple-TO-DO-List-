@@ -20,7 +20,7 @@ Template.LoginForm.helpers({
 
 Template.LoginForm.events({
 
-  // Switch between Sign in ↔ Create account
+  
   'click .toggle-mode'(event, instance) {
     event.preventDefault();
     instance.isRegisterMode.set(!instance.isRegisterMode.get());
@@ -39,7 +39,7 @@ Template.LoginForm.events({
       return;
     }
 
-    // Basic email format check
+    // Email Regex
     if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,10}$/.test(email)) {
       instance.errorMessage.set('Please enter a valid email address.');
       return;
@@ -47,7 +47,7 @@ Template.LoginForm.events({
 
     instance.errorMessage.set('');
 
-    // ── SIGN UP ──────────────────────────────────────────────────────────
+    // SIGN UP 
     if (instance.isRegisterMode.get()) {
 
       if (!isStrongEnough(password)) {
@@ -57,7 +57,7 @@ Template.LoginForm.events({
 
       Accounts.createUser({ email, password }, (error) => {
         if (error) {
-          // Meteor throws error code 403 with reason "Email already exists."
+          //  if email exists shows Email already exists.
           if (
             error.error === 403 ||
             (error.reason && error.reason.toLowerCase().includes('exists'))
@@ -69,15 +69,15 @@ Template.LoginForm.events({
             instance.errorMessage.set(error.reason || 'Could not create account.');
           }
         }
-        // On success Meteor auto-logs the user in — no extra step needed.
+        
       });
 
-    // ── SIGN IN ──────────────────────────────────────────────────────────
+    //  SIGN IN 
     } else {
 
       Meteor.loginWithPassword(email, password, (error) => {
         if (error) {
-          // Meteor returns "User not found" or "Incorrect password"
+          // if did not sig up shows "User not found" or "Incorrect password"
           if (
             error.error === 403 ||
             (error.reason && error.reason.toLowerCase().includes('not found'))
